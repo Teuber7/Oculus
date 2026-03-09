@@ -17,14 +17,23 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }
 
     const sql = getSQL()
-    const unavailability = await sql`
-      SELECT id, barber_id, unavailable_from, unavailable_to, reason, created_at
-      FROM barber_unavailability
-      WHERE barber_id = ${barberId}
-      ORDER BY unavailable_from DESC
-    `
-
-    return NextResponse.json(unavailability)
+    
+    try {
+      const unavailability = await sql`
+        SELECT id, barber_id, unavailable_from, unavailable_to, reason, created_at
+        FROM barber_unavailability
+        WHERE barber_id = ${barberId}
+        ORDER BY unavailable_from DESC
+      `
+      return NextResponse.json(unavailability)
+    } catch (dbError: any) {
+      // If table doesn't exist yet, return empty array (migration not run)
+      if (dbError?.message?.includes('barber_unavailability')) {
+        console.warn('barber_unavailability table not found, returning empty list')
+        return NextResponse.json([])
+      }
+      throw dbError
+    }
   } catch (error) {
     console.error('Error fetching barber unavailability:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })
@@ -63,14 +72,24 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ error: 'Barbero no encontrado' }, { status: 404 })
     }
 
-    // Create unavailability record
-    const result = await sql`
-      INSERT INTO barber_unavailability (barber_id, unavailable_from, unavailable_to, reason)
-      VALUES (${barberId}, ${unavailable_from}, ${unavailable_to}, ${reason || null})
-      RETURNING id, barber_id, unavailable_from, unavailable_to, reason, created_at
-    `
-
-    return NextResponse.json(result[0], { status: 201 })
+    try {
+      // Create unavailability record
+      const result = await sql`
+        INSERT INTO barber_unavailability (barber_id, unavailable_from, unavailable_to, reason)
+        VALUES (${barberId}, ${unavailable_from}, ${unavailable_to}, ${reason || null})
+        RETURNING id, barber_id, unavailable_from, unavailable_to, reason, created_at
+      `
+      return NextResponse.json(result[0], { status: 201 })
+    } catch (dbError: any) {
+      // If table doesn't exist yet, inform user to run migration
+      if (dbError?.message?.includes('barber_unavailability')) {
+        return NextResponse.json(
+          { error: 'Por favor ejecuta la migración SQL en tu base de datos' },
+          { status: 500 }
+        )
+      }
+      throw dbError
+    }
   } catch (error) {
     console.error('Error creating unavailability:', error)
     return NextResponse.json({ error: 'Error interno' }, { status: 500 })

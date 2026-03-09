@@ -216,12 +216,12 @@ export function BarberUnavailabilityManager() {
                   <Skeleton key={i} className="h-12 w-full rounded-md" />
                 ))}
               </div>
-            ) : !unavailability || unavailability.length === 0 ? (
+            ) : !unavailability || (Array.isArray(unavailability) && unavailability.length === 0) ? (
               <div className="flex items-center gap-2 rounded-lg border border-border/50 bg-muted/30 p-4 text-sm text-muted-foreground">
                 <AlertCircle className="h-4 w-4 flex-shrink-0" />
                 <p>No hay bloqueos registrados para este barbero</p>
               </div>
-            ) : (
+            ) : Array.isArray(unavailability) ? (
               <div className="space-y-2">
                 {unavailability.map((block: Unavailability) => (
                   <div
@@ -247,6 +247,11 @@ export function BarberUnavailabilityManager() {
                     </Button>
                   </div>
                 ))}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 rounded-lg border border-border/50 bg-yellow-500/10 p-3 text-sm text-yellow-700">
+                <AlertCircle className="h-4 w-4 flex-shrink-0" />
+                <p>Ejecuta la migración SQL en tu base de datos para usar esta función</p>
               </div>
             )}
           </CardContent>
