@@ -14,17 +14,14 @@ export type Service = {
 
 export function getSQL(): any {
   if (!process.env.DATABASE_URL) {
-    return {
-      async query(..._args: any[]) {
-        return { rows: [] };
-      },
-      async raw(..._args: any[]) {
-        return [];
-      },
-      sql: (_strings: any, ..._vals: any[]) => ({
-        query: async () => ({ rows: [] }),
-      }),
-    };
+    // Keep API-compatible fallback so routes using sql`...` do not crash.
+    const mockSql: any = async (..._args: any[]) => [];
+    mockSql.query = async (..._args: any[]) => ({ rows: [] });
+    mockSql.raw = async (..._args: any[]) => [];
+    mockSql.sql = (_strings: any, ..._vals: any[]) => ({
+      query: async () => ({ rows: [] }),
+    });
+    return mockSql;
   }
   return neon(process.env.DATABASE_URL!);
 }
@@ -56,8 +53,8 @@ export async function getServicesFromDB(): Promise<Service[]> {
   // 3) Si hay DB configurada, intentar consulta genérica (ajustar según esquema)
   try {
     const sql = getSQL();
-    const res = await sql.query`SELECT * FROM services`;
-    return res?.rows ?? [];
+    const rows = await sql`SELECT * FROM services`;
+    return rows ?? [];
   } catch (e) {
     console.error("getServicesFromDB error:", e);
     return [];
