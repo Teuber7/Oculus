@@ -1,0 +1,26 @@
+/* Styles for slot-list component (no empty rules) */
+
+.slot-list-card {
+  border-radius: 0.75rem;
+  background-color: rgba(255,255,255,0.02);
+  padding: 1rem;
+  margin: 0;
+}
+
+/* Selección visible */
+button.selected {
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
+  background-color: rgba(99,102,241,0.06);
+  border-color: rgba(99,102,241,0.6);
+}
+
+/* Estado deshabilitado */
+button.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Asegura que no quede texto crudo visible por errores previos */
+.slot-raw-hidden {
+  display: none !important;
+}

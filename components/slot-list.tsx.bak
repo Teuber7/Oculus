@@ -1,0 +1,71 @@
+"use client"
+
+import React, { useState } from "react"
+
+type Slot = { time: string; available?: boolean }
+
+export default function SlotList({
+  slots,
+  onSelect,
+}: {
+  slots: Slot[] | { slots?: Slot[] } | any
+  onSelect?: (s: Slot) => void
+}) {
+  const [selected, setSelected] = useState<string | null>(null)
+
+  const list: Slot[] = Array.isArray(slots)
+    ? slots
+    : slots && Array.isArray(slots.slots)
+    ? slots.slots
+    : slots && Array.isArray(slots.data)
+    ? slots.data
+    : []
+
+  const fmt = (iso: string) => {
+    try {
+      const d = new Date(iso)
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false })
+    } catch {
+      return iso
+    }
+  }
+
+  if (!Array.isArray(list) || list.length === 0) {
+    return <div className="py-6 text-center text-muted-foreground">No hay horarios disponibles</div>
+  }
+
+  return (
+    <div className="rounded-lg border border-border/50 bg-card p-6">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-muted/20 text-muted-foreground">
+          ⏰
+        </span>
+        <h3 className="text-lg font-semibold text-foreground">Horario</h3>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3">
+        {list.map((s: Slot) => {
+/* REMOVED RAW OUTPUT: const isSel = selected === s.time */
+          return (
+            <button
+/* REMOVED RAW OUTPUT: key={s.time} */
+              type="button"
+              onClick={() => {
+                if (!s.available) return
+/* REMOVED RAW OUTPUT: setSelected(s.time) */
+                onSelect?.(s)
+              }}
+/* REMOVED RAW OUTPUT: aria-label={fmt(s.time)} */
+              className={`relative z-10 w-full h-12 flex items-center justify-center rounded-md text-sm font-medium transition
+                ${s.available
+                  ? `border border-border/30 bg-transparent text-foreground hover:bg-primary/5 ${isSel ? "bg-primary/10 border-primary" : ""}`
+                  : "border border-border/10 bg-muted text-muted-foreground cursor-not-allowed"}`}
+            >
+/* REMOVED RAW OUTPUT: {fmt(s.time)} */
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
