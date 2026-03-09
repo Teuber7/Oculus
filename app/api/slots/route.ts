@@ -82,6 +82,25 @@ export async function GET(request: Request) {
     `
     const barberName = barberResult[0]?.name || 'Barbero'
 
+    // Check if barber is unavailable on this date
+    const unavailability = await sql`
+      SELECT id FROM barber_unavailability
+      WHERE barber_id = ${barberId}
+        AND ${dateParam}::DATE BETWEEN unavailable_from AND unavailable_to
+    `
+
+    if (unavailability.length > 0) {
+      // Barber is unavailable on this date, return empty slots
+      return NextResponse.json({ 
+        slots: [], 
+        service: service?.name ?? null,
+        barber: barberName,
+        availableCount: 0,
+        totalCount: 0,
+        message: `${barberName} no está disponible en esta fecha`,
+      })
+    }
+
     const availableCount = slots.filter(s => s.available).length
     const totalCount = slots.length
 

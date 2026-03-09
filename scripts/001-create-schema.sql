@@ -65,13 +65,23 @@ CREATE TABLE IF NOT EXISTS bookings (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Closed dates (holidays, vacations, etc.)
+-- Closed dates (holidays, vacations, etc.) - for shop-wide closures
 CREATE TABLE IF NOT EXISTS closed_dates (
   id SERIAL PRIMARY KEY,
   shop_id INTEGER NOT NULL REFERENCES shops(id) ON DELETE CASCADE,
   closed_date DATE NOT NULL,
   reason VARCHAR(255),
   UNIQUE(shop_id, closed_date)
+);
+
+-- Barber unavailability (vacations, days off per barber)
+CREATE TABLE IF NOT EXISTS barber_unavailability (
+  id SERIAL PRIMARY KEY,
+  barber_id INTEGER NOT NULL REFERENCES barbers(id) ON DELETE CASCADE,
+  unavailable_from DATE NOT NULL,
+  unavailable_to DATE NOT NULL,
+  reason VARCHAR(255),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- Users table (admins)

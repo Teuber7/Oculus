@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/popover"
 import { formatPrice } from "@/lib/types"
 import { cn } from "@/lib/utils"
+import { BarberUnavailabilityManager } from "@/components/barber-unavailability-manager"
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
@@ -49,7 +50,7 @@ function AdminContent() {
   const router = useRouter();
 
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-  const [activeTab, setActiveTab] = useState<"bookings" | "barbers">("bookings");
+  const [activeTab, setActiveTab] = useState<"bookings" | "barbers" | "vacations">("bookings");
 
   const dateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : null;
   const { data: bookings, isLoading, mutate } = useSWR(
@@ -151,6 +152,14 @@ function AdminContent() {
             className="flex-1"
           >
             Barberos
+          </Button>
+          <Button
+            variant={activeTab === "vacations" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => setActiveTab("vacations")}
+            className="flex-1"
+          >
+            Vacaciones
           </Button>
         </div>
 
@@ -299,6 +308,19 @@ function AdminContent() {
         )}
       </div>
     )}
+  </>
+) : activeTab === "vacations" ? (
+  <>
+    <div className="mb-6">
+      <h1 className="font-serif text-2xl font-bold text-foreground">
+        Vacaciones y Disponibilidad
+      </h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Bloquea fechas en las que los barberos no estarán disponibles
+      </p>
+    </div>
+
+    <BarberUnavailabilityManager />
   </>
 ) : (
   <>
