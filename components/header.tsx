@@ -5,7 +5,7 @@ import { Scissors, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navItems = [
-  { label: "Servicios", href: "#servicios" },
+  { label: "Servicios", href: "#reservar" },
   { label: "Reservar", href: "#reservar" },
   { label: "Ubicacion", href: "#ubicacion" },
 ]
