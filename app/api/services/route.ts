@@ -31,7 +31,15 @@ export async function GET() {
       }
     }
 
-    return NextResponse.json(servicesArray);
+    const servicesWithComputedDeposit = servicesArray.map((service: any) => {
+      const price = Number(service?.price ?? 0)
+      return {
+        ...service,
+        deposit_amount: Math.round(price * 0.3),
+      }
+    })
+
+    return NextResponse.json(servicesWithComputedDeposit);
   } catch (err) {
     console.error("/app/api/services GET error:", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });

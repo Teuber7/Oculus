@@ -36,6 +36,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Servicio no encontrado' }, { status: 404 })
     }
     const service = services[0]
+    const totalPrice = Number(service.price)
+    const depositAmount = Math.round(totalPrice * 0.3)
 
     // Validate barber exists and is active
     const barbers = await sql`
@@ -77,7 +79,7 @@ export async function POST(request: NextRequest) {
     // Create booking
     const result = await sql`
       INSERT INTO bookings (shop_id, service_id, barber_id, client_name, client_whatsapp, client_email, booking_date, booking_time, status, total_price, deposit_amount, expires_at)
-      VALUES (1, ${serviceId}, ${barberId}, ${clientName}, ${clientWhatsapp}, ${clientEmail || null}, ${date}, ${time}, 'pending_payment', ${service.price}, ${service.deposit_amount}, ${expiresAt})
+      VALUES (1, ${serviceId}, ${barberId}, ${clientName}, ${clientWhatsapp}, ${clientEmail || null}, ${date}, ${time}, 'pending_payment', ${totalPrice}, ${depositAmount}, ${expiresAt})
       RETURNING id, status
     `
 
@@ -94,7 +96,7 @@ export async function POST(request: NextRequest) {
               title: `Reserva: ${service.name} con ${barber.name}`,
               quantity: 1,
               currency_id: 'ARS',
-              unit_price: Number(service.deposit_amount),
+              unit_price: depositAmount,
             },
           ],
           external_reference: String(bookingId),
@@ -128,8 +130,8 @@ export async function POST(request: NextRequest) {
         service: service.name,
         date,
         time,
-        totalPrice: service.price,
-        depositAmount: service.deposit_amount,
+        totalPrice,
+        depositAmount,
         checkoutUrl: preference.init_point,
       })
     } catch (preferenceError) {
