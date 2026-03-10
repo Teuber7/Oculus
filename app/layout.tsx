@@ -10,6 +10,11 @@ const _playfair = Playfair_Display({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'BarberShop - Reserva tu turno online',
   description: 'Reserva tu turno en 30 segundos. Confirmacion automatica con sena para asegurar tu horario. Sistema 24/7.',
+  icons: {
+    icon: '/cabello.png',
+    shortcut: '/cabello.png',
+    apple: '/cabello.png',
+  },
 }
 
 export const viewport: Viewport = {
