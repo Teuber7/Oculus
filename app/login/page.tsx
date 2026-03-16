@@ -42,7 +42,7 @@ function LoginForm() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/pelu2.png')",
+          backgroundImage: "url('/oculus2.png')",
         }}
       />
 

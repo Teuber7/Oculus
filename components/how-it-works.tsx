@@ -1,25 +1,25 @@
-import { CalendarCheck, CreditCard, Scissors, Clock } from "lucide-react"
+import { CalendarCheck, UserRound, Eye, Clock } from "lucide-react"
 
 const steps = [
   {
-    icon: Scissors,
-    title: "Elegis servicio",
-    description: "Selecciona el corte o servicio que necesitas",
+    icon: Eye,
+    title: "Eliges consulta",
+    description: "Selecciona el tipo de atencion visual que necesitas",
   },
   {
     icon: Clock,
-    title: "Elegis horario",
-    description: "Fecha y hora que te quede comodo",
+    title: "Eliges horario",
+    description: "Selecciona fecha y hora disponibles",
   },
   {
-    icon: CreditCard,
-    title: "Pagas la sena",
-    description: "Sena minima para asegurar tu turno",
+    icon: UserRound,
+    title: "Completas tus datos",
+    description: "Ingresa informacion del paciente para confirmar",
   },
   {
     icon: CalendarCheck,
     title: "Turno confirmado",
-    description: "Confirmacion automatica e instantanea",
+    description: "Recibes confirmacion automatica al instante",
   },
 ]
 
@@ -32,7 +32,7 @@ export function HowItWorks() {
             Como funciona
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Ahorra tiempo: menos mensajes, mas turnos
+            Flujo simple para agendar consultas medicas sin demoras
           </p>
         </div>
 

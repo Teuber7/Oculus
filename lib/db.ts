@@ -2,6 +2,12 @@ import fs from "fs";
 import path from "path";
 import { neon } from "@neondatabase/serverless";
 
+function getDatabaseUrl(): string | undefined {
+  const raw = process.env.OCULUS_DATABASE_URL;
+  if (!raw) return undefined;
+  return raw.trim().replace(/^['\"]|['\"]$/g, "");
+}
+
 export type Service = {
   id?: string | number;
   name?: string;
@@ -13,7 +19,8 @@ export type Service = {
 };
 
 export function getSQL(): any {
-  if (!process.env.DATABASE_URL) {
+  const databaseUrl = getDatabaseUrl();
+  if (!databaseUrl) {
     // Keep API-compatible fallback so routes using sql`...` do not crash.
     const mockSql: any = async (..._args: any[]) => [];
     mockSql.query = async (..._args: any[]) => ({ rows: [] });
@@ -23,7 +30,7 @@ export function getSQL(): any {
     });
     return mockSql;
   }
-  return neon(process.env.DATABASE_URL!);
+  return neon(databaseUrl);
 }
 
 export async function getServicesFromDB(): Promise<Service[]> {
@@ -40,8 +47,8 @@ export async function getServicesFromDB(): Promise<Service[]> {
     // ignore and fallback to DB
   }
 
-  // 2) Si no hay DATABASE_URL, devolver fallback de servicios
-  if (!process.env.DATABASE_URL) {
+  // 2) Si no hay URL de DB configurada, devolver fallback de servicios
+  if (!getDatabaseUrl()) {
     return [
       { id: 1, name: "Corte de pelo", title: "Corte clásico", duration: 30, price: 1500, deposit_amount: 300 },
       { id: 2, name: "Peinado", title: "Peinado moderno", duration: 45, price: 2500, deposit_amount: 500 },

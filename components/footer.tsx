@@ -1,4 +1,4 @@
-import { Scissors } from "lucide-react"
+import { Eye } from "lucide-react"
 
 export function Footer() {
   return (
@@ -6,15 +6,15 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <Scissors className="h-4 w-4 text-primary-foreground" />
+            <Eye className="h-4 w-4 text-primary-foreground" />
           </div>
           <span className="font-serif text-lg font-bold text-foreground">
-            BarberShop
+            Oculus Oftalmologia
           </span>
         </div>
 
         <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Reservas automaticas para ahorrar tiempo. Sistema 24/7 con confirmacion
+          Turnos medicos online para agilizar tu atencion visual con confirmacion
           instantanea.
         </p>
 
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          {new Date().getFullYear()} BarberShop. Todos los derechos reservados para Ivan Teuber.
+          {new Date().getFullYear()} Oculus Oftalmologia. Todos los derechos reservados para Ivan Teuber.
         </p>
       </div>
     </footer>

@@ -206,7 +206,7 @@ export function BookingWizard() {
                   <span className="font-medium text-foreground">{bookingResult.service}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Barbero</span>
+                  <span className="text-muted-foreground">Profesional</span>
                   <span className="font-medium text-foreground">{selectedBarber?.name}</span>
                 </div>
                 <div className="flex justify-between">
@@ -226,7 +226,7 @@ export function BookingWizard() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">SeÑa</span>
+                  <span className="text-muted-foreground">Anticipo</span>
                   <span className="font-medium text-primary">
                     {formatPrice(bookingResult.depositAmount)}
                   </span>
@@ -252,10 +252,10 @@ export function BookingWizard() {
       <div className="mx-auto max-w-4xl">
         <div className="mb-10 text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Reserva tu turno
+            Reserva tu consulta
           </h2>
           <p className="mt-3 text-muted-foreground">
-            En solo 3 pasos tenes tu horario asegurado
+            En solo 4 pasos tienes tu horario confirmado
           </p>
         </div>
 
@@ -325,7 +325,7 @@ export function BookingWizard() {
                         variant="secondary"
                         className="border-primary/20 bg-primary/10 text-primary"
                       >
-                        Seña {formatPrice(service.deposit_amount)}
+                        Anticipo {formatPrice(service.deposit_amount)}
                       </Badge>
                     </CardContent>
                   </Card>
@@ -344,7 +344,7 @@ export function BookingWizard() {
                 Volver
               </Button>
               <h3 className="text-lg font-medium text-foreground">
-                Elige tu barbero
+                Elige tu profesional
               </h3>
             </div>
 
@@ -448,7 +448,7 @@ export function BookingWizard() {
                         No hay horarios disponibles
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {slotsData?.barber ? `${slotsData.barber} no tiene turnos libres` : 'Prueba con otra fecha o barbero'}
+                        {slotsData?.barber ? `${slotsData.barber} no tiene turnos libres` : 'Prueba con otra fecha o profesional'}
                       </p>
                     </div>
                   ) : (
@@ -586,7 +586,7 @@ export function BookingWizard() {
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Sena a abonar</span>
+                      <span className="text-muted-foreground">Anticipo a abonar</span>
                       <span className="font-bold text-primary">
                         {formatPrice(selectedService.deposit_amount)}
                       </span>
@@ -594,7 +594,7 @@ export function BookingWizard() {
                   </div>
 
                   <div className="mt-4 rounded-md bg-primary/5 p-3 text-xs leading-relaxed text-muted-foreground">
-                    El turno queda reservado solo cuando se abona la sena. El resto se abona en el local.
+                    El turno queda reservado cuando se confirma el anticipo. El resto se abona en el consultorio.
                   </div>
 
                   <Button
@@ -609,7 +609,7 @@ export function BookingWizard() {
                         Procesando...
                       </>
                     ) : (
-                      "Ir a pagar sena"
+                      "Ir a pagar anticipo"
                     )}
                   </Button>
                 </CardContent>

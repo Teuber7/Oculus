@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Payment } from 'mercadopago'
 import { getSQL } from '@/lib/db'
 import { mpClient } from '@/lib/mercadopago'
+import { sendBookingConfirmationEmail } from '@/lib/email'
 
 const mapPaymentStatusToBookingStatus = (status: string) => {
   if (status === 'approved') return 'confirmed'
@@ -49,12 +50,42 @@ export async function POST(request: NextRequest) {
     const nextStatus = mapPaymentStatusToBookingStatus(String(payment.status || 'pending'))
     const sql = getSQL()
 
+    const currentBookingRows = await sql`
+      SELECT b.status, b.client_email, b.client_name, b.booking_date, TO_CHAR(b.booking_time, 'HH24:MI') AS booking_time,
+             s.name AS service_name, COALESCE(br.name, 'Sin asignar') AS barber_name
+      FROM bookings b
+      LEFT JOIN services s ON s.id = b.service_id
+      LEFT JOIN barbers br ON br.id = b.barber_id
+      WHERE b.id = ${bookingId}
+      LIMIT 1
+    `
+
+    const currentBooking = currentBookingRows[0]
+
     await sql`
       UPDATE bookings
       SET status = ${nextStatus},
           mp_payment_id = ${String(payment.id || paymentId)}
       WHERE id = ${bookingId}
     `
+
+    const wasConfirmed = currentBooking?.status === 'confirmed'
+    const nowConfirmed = nextStatus === 'confirmed'
+
+    if (nowConfirmed && !wasConfirmed && currentBooking?.client_email) {
+      try {
+        await sendBookingConfirmationEmail({
+          to: String(currentBooking.client_email),
+          clientName: String(currentBooking.client_name || 'Cliente'),
+          serviceName: String(currentBooking.service_name || 'Servicio'),
+          barberName: String(currentBooking.barber_name || 'Barbero'),
+          bookingDate: String(currentBooking.booking_date || ''),
+          bookingTime: String(currentBooking.booking_time || ''),
+        })
+      } catch (mailError) {
+        console.error('Error sending confirmation email:', mailError)
+      }
+    }
 
     return NextResponse.json({ ok: true })
   } catch (error) {

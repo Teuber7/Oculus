@@ -11,7 +11,7 @@ export function LocationSection() {
             Ubicacion
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Te esperamos en nuestro local
+            Te esperamos en nuestro consultorio
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export function LocationSection() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicacion de BarberShop"
+                title="Ubicacion del centro oftalmologico"
               />
             </div>
           </Card>

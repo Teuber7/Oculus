@@ -1,12 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { Scissors, Menu, X } from "lucide-react"
+import { Eye, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navItems = [
-  { label: "Servicios", href: "#reservar" },
-  { label: "Reservar", href: "#reservar" },
+  { label: "Especialidades", href: "#reservar" },
+  { label: "Turnos", href: "#reservar" },
   { label: "Ubicacion", href: "#ubicacion" },
 ]
 
@@ -18,10 +18,10 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <a href="#" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <Scissors className="h-5 w-5 text-primary-foreground" />
+            <Eye className="h-5 w-5 text-primary-foreground" />
           </div>
           <span className="font-serif text-xl font-bold tracking-tight text-foreground">
-            BarberShop
+            Oculus Oftalmologia
           </span>
         </a>
 
@@ -36,7 +36,7 @@ export function Header() {
             </a>
           ))}
           <Button asChild size="sm" className="ml-3">
-            <a href="#reservar">Reservar turno</a>
+            <a href="#reservar">Solicitar turno</a>
           </Button>
         </nav>
 
@@ -64,7 +64,7 @@ export function Header() {
             ))}
             <Button asChild size="sm" className="mt-2">
               <a href="#reservar" onClick={() => setMobileOpen(false)}>
-                Reservar turno
+                Solicitar turno
               </a>
             </Button>
           </nav>

@@ -3,9 +3,9 @@ import fs from "fs";
 import path from "path";
 
 async function runSchema() {
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = process.env.OCULUS_DATABASE_URL;
   if (!databaseUrl) {
-    console.error("DATABASE_URL not found");
+    console.error("OCULUS_DATABASE_URL not found");
     return;
   }
 
